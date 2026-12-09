@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { APP_BUILD } from "../appVersion";
 
 type VersionPayload = {
   version: string;
+  commit?: string | null;
+  /** Changes with every deploy, even one that keeps the release number. */
+  build?: string;
   builtAt?: string;
 };
 
@@ -16,33 +20,25 @@ async function fetchVersion(): Promise<VersionPayload | null> {
   }
 }
 
+/**
+ * Polls the deployed version.json and reports when it names a different build
+ * from the one running in this tab, so the user can refresh.
+ *
+ * The running build is compiled in (APP_BUILD), so the comparison holds even
+ * if the first poll already sees a newer deploy. In development there is no
+ * version.json, and nothing is reported.
+ */
 export function useBuildVersion(pollMs: number = 60_000) {
-  const [current, setCurrent] = useState<VersionPayload | null>(null);
-  const [updateAvailable, setUpdateAvailable] = useState(false);
-  const initialVersionRef = useRef<string | null>(null);
+  const [deployed, setDeployed] = useState<VersionPayload | null>(null);
 
   useEffect(() => {
     let mounted = true;
 
     const tick = async () => {
       const v = await fetchVersion();
-      if (!mounted || !v?.version) return;
-
-      // First successful read becomes our baseline
-      if (!initialVersionRef.current) {
-        initialVersionRef.current = v.version;
-        setCurrent(v);
-        return;
-      }
-
-      // If version changes, prompt refresh
-      if (v.version !== initialVersionRef.current) {
-        setCurrent(v);
-        setUpdateAvailable(true);
-      }
+      if (mounted && v) setDeployed(v);
     };
 
-    // initial + polling
     tick();
     const timer = window.setInterval(tick, pollMs);
 
@@ -52,5 +48,9 @@ export function useBuildVersion(pollMs: number = 60_000) {
     };
   }, [pollMs]);
 
-  return { current, updateAvailable };
+  // Builds from before version.json carried `build` only had `version`, and
+  // that held a commit or a timestamp; treat those as unknown.
+  const updateAvailable = Boolean(deployed?.build && deployed.build !== APP_BUILD);
+
+  return { deployed, updateAvailable };
 }

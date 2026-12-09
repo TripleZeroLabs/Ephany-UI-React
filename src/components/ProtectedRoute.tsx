@@ -1,11 +1,12 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import type { ServerVersionCheck } from "../api/version";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
-type Props = { version?: string };
+type Props = { server: ServerVersionCheck };
 
-export function ProtectedLayout({ version }: Props) {
+export function ProtectedLayout({ server }: Props) {
   const { user } = useAuth();
   const location = useLocation();
 
@@ -19,7 +20,7 @@ export function ProtectedLayout({ version }: Props) {
       <main className="min-h-[calc(100vh-theme(spacing.16)-theme(spacing.12))]">
         <Outlet />
       </main>
-      <Footer version={version} />
+      <Footer server={server} />
     </>
   );
 }

@@ -6,6 +6,8 @@ import {ProjectsPage} from "./pages/ProjectsPage.tsx";
 import {SnapshotDetailView} from "./pages/SnapshotDetailPage.tsx";
 import {useBuildVersion} from "./hooks/useBuildVersion";
 import {UpdateBanner} from "./components/UpdateBanner";
+import {ServerVersionBanner} from "./components/ServerVersionBanner";
+import {useServerVersion} from "./hooks/useServerVersion";
 import {AuthProvider} from "./context/AuthContext";
 import {ProtectedLayout} from "./components/ProtectedRoute";
 import {LoginPage} from "./pages/LoginPage";
@@ -32,20 +34,22 @@ import {AttributesPage} from "./pages/AttributesPage";
 import {CategoriesPage} from "./pages/CategoriesPage";
 
 function App() {
-    const {current, updateAvailable} = useBuildVersion(60_000);
+    const {deployed, updateAvailable} = useBuildVersion(60_000);
+    const server = useServerVersion();
 
     return (
         <BrowserRouter>
             <AuthProvider>
             <WorkspaceProvider>
-                <UpdateBanner visible={updateAvailable} version={current?.version}/>
+                <ServerVersionBanner check={server}/>
+                <UpdateBanner visible={updateAvailable} version={deployed?.version}/>
 
                 <Routes>
                     {/* Public */}
                     <Route path="/login" element={<LoginPage/>}/>
 
                     {/* Protected layout — renders Header + Footer via Outlet */}
-                    <Route element={<ProtectedLayout version={current?.version}/>}>
+                    <Route element={<ProtectedLayout server={server}/>}>
                         {/* Content: everything lives inside a workspace, at /{slug}/...
                             Fixed paths (/login, /profile, /workspaces) rank above
                             this one, and the Framework refuses those words as slugs. */}

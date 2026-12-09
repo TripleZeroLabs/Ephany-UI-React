@@ -178,6 +178,29 @@ VITE_USE_MOCK_DATA=true npm run dev
 npm run build
 ```
 
+The build writes `dist/version.json`. Open tabs poll it and offer a refresh
+when a new build is deployed.
+
+---
+
+# Versions and releases
+
+The footer shows both versions, for example `UI v0.2.0 · API v0.2.0`. Hover
+over it to see the commit each one was built from.
+
+- **UI version:** `"version"` in `package.json`. The commit comes from the
+  build host (`VITE_APP_COMMIT`, `GIT_SHA`, or the host's own variable), or
+  from `git`.
+- **API version:** read from the server's `GET /api/version/`.
+- **Minimum API version:** `MIN_API_VERSION` in `src/appVersion.ts`. If the
+  server is older, every page shows a banner saying the server needs updating.
+  Raise it when the app starts relying on something a Framework release added
+  or changed.
+
+To release: set `"version"` in `package.json`, commit, tag that commit
+`v<version>` and push the tag. The UI and the Framework have separate
+versions; `MIN_API_VERSION` is what ties them together.
+
 ---
 
 # Contributing
