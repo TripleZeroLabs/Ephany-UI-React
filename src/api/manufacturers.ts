@@ -1,6 +1,6 @@
 import { getAuthHeaders, handleAuthError } from "./authHeaders";
+import { contentBase } from "./http";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 /**
  * Represents a Manufacturer entity as returned by the API.
@@ -40,7 +40,7 @@ export async function fetchManufacturers(
   params.set("page_size", String(pageSize));
   if (opts.search) params.set("search", opts.search);
 
-  const url = `${API_BASE_URL}/manufacturers/?${params.toString()}`;
+  const url = `${contentBase()}/manufacturers/?${params.toString()}`;
 
   try {
     const res = await fetch(url, { headers: getAuthHeaders() });
@@ -57,7 +57,7 @@ export async function fetchManufacturers(
 }
 
 export async function fetchManufacturer(id: number): Promise<Manufacturer> {
-  const res = await fetch(`${API_BASE_URL}/manufacturers/${id}/`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/manufacturers/${id}/`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch manufacturer: ${res.status}`);
@@ -66,7 +66,7 @@ export async function fetchManufacturer(id: number): Promise<Manufacturer> {
 }
 
 export async function createManufacturer(data: FormData): Promise<Manufacturer> {
-  const res = await fetch(`${API_BASE_URL}/manufacturers/`, {
+  const res = await fetch(`${contentBase()}/manufacturers/`, {
     method: "POST",
     headers: getAuthHeaders(false),
     body: data,
@@ -79,7 +79,7 @@ export async function createManufacturer(data: FormData): Promise<Manufacturer> 
 }
 
 export async function updateManufacturer(id: number, data: FormData): Promise<Manufacturer> {
-  const res = await fetch(`${API_BASE_URL}/manufacturers/${id}/`, {
+  const res = await fetch(`${contentBase()}/manufacturers/${id}/`, {
     method: "PATCH",
     headers: getAuthHeaders(false),
     body: data,
@@ -92,7 +92,7 @@ export async function updateManufacturer(id: number, data: FormData): Promise<Ma
 }
 
 export async function deleteManufacturer(id: number): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/manufacturers/${id}/`, {
+  const res = await fetch(`${contentBase()}/manufacturers/${id}/`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });

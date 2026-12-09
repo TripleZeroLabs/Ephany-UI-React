@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import { DataTable, type ColumnDef } from "../components/DataTable.tsx";
 import { FiltersPanel } from "../components/FiltersPanel.tsx";
 import { fetchAttributes, type AssetAttribute } from "../api/assets.ts";
 import { usePageTitle } from "../hooks/usePageTitle.ts";
+import {useCanEdit, useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 export function AttributesPage() {
   usePageTitle("Asset Attributes");
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
+  const canEdit = useCanEdit();
 
   const [attributes, setAttributes] = useState<AssetAttribute[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -49,7 +51,7 @@ export function AttributesPage() {
     {
       key: "id",
       header: "",
-      render: (a) => (
+      render: (a) => canEdit && (
         <button
           onClick={(e) => { e.stopPropagation(); navigate(`/attributes/${a.id}/edit`); }}
           className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
@@ -89,7 +91,9 @@ export function AttributesPage() {
     <div>
       <div className="flex items-center justify-between pt-4">
         <FiltersPanel searchValue={searchTerm} onSearchChange={(v) => { setPage(1); setSearchTerm(v); }} searchPlaceholder="Search attributes…" />
+        {canEdit && (
         <button onClick={() => navigate("/attributes/new")} className="ml-4 shrink-0 px-3 py-2 text-sm font-medium rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">+ New Attribute</button>
+        )}
       </div>
       <PaginationBar />
       <DataTable rows={attributes} columns={columns} getRowKey={(a) => a.id} onRowClick={(a) => navigate(`/attributes/${a.id}/edit`)} />

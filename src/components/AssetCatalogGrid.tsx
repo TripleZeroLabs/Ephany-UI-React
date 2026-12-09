@@ -13,7 +13,7 @@ function resolveImgUrl(raw: string | null | undefined): string | null {
 interface AssetCatalogGridProps {
   assets: Asset[];
   onSelect: (asset: Asset) => void;
-  onEdit: (asset: Asset) => void;
+  onEdit?: (asset: Asset) => void;
 }
 
 export function AssetCatalogGrid({ assets, onSelect, onEdit }: AssetCatalogGridProps) {
@@ -65,13 +65,15 @@ export function AssetCatalogGrid({ assets, onSelect, onEdit }: AssetCatalogGridP
               </p>
             </div>
 
-            {/* Edit button — visible on hover */}
+            {/* Edit button — visible on hover, and only to those who may edit */}
+            {onEdit && (
             <button
               onClick={(e) => { e.stopPropagation(); onEdit(asset); }}
               className="absolute right-1.5 top-1.5 rounded bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 opacity-0 shadow-sm ring-1 ring-slate-200 transition-opacity group-hover:opacity-100 dark:bg-slate-800/80 dark:text-slate-300 dark:ring-slate-600"
             >
               Edit
             </button>
+            )}
           </div>
         );
       })}

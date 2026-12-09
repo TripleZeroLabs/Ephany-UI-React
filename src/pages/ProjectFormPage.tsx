@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import {useParams} from "react-router-dom";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { FormField } from "../components/FormField";
 import { fetchProjectDetail, createProject, updateProject, deleteProject } from "../api/projects";
+import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 function parseErrors(err: unknown): string {
   try {
@@ -18,7 +19,7 @@ function parseErrors(err: unknown): string {
 
 export function ProjectFormPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
   const isEdit = Boolean(id);
 
   const [jobId, setJobId] = useState("");

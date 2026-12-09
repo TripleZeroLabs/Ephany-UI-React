@@ -48,6 +48,7 @@ export function handleAuthError(res: Response): void {
     localStorage.removeItem("authToken");
     localStorage.removeItem("authUserId");
     localStorage.removeItem("authEmail");
+    localStorage.removeItem("activeWorkspace");
     window.location.replace("/login");
   }
 }

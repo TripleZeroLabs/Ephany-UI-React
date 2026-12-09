@@ -1,6 +1,6 @@
 import { getAuthHeaders, handleAuthError } from "./authHeaders";
+import { contentBase } from "./http";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 export interface Vendor {
   id: number;
@@ -35,7 +35,7 @@ export async function fetchVendors(opts: { page?: number; pageSize?: number; sea
   params.set("page", String(opts.page ?? 1));
   params.set("page_size", String(opts.pageSize ?? 20));
   if (opts.search) params.set("search", opts.search);
-  const res = await fetch(`${API_BASE_URL}/vendors/?${params}`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/vendors/?${params}`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch vendors: ${res.status}`);
@@ -44,7 +44,7 @@ export async function fetchVendors(opts: { page?: number; pageSize?: number; sea
 }
 
 export async function fetchVendor(id: number): Promise<Vendor> {
-  const res = await fetch(`${API_BASE_URL}/vendors/${id}/`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/vendors/${id}/`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch vendor: ${res.status}`);
@@ -53,7 +53,7 @@ export async function fetchVendor(id: number): Promise<Vendor> {
 }
 
 export async function createVendor(data: Omit<Vendor, 'id'>): Promise<Vendor> {
-  const res = await fetch(`${API_BASE_URL}/vendors/`, {
+  const res = await fetch(`${contentBase()}/vendors/`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -66,7 +66,7 @@ export async function createVendor(data: Omit<Vendor, 'id'>): Promise<Vendor> {
 }
 
 export async function updateVendor(id: number, data: Partial<Omit<Vendor, 'id'>>): Promise<Vendor> {
-  const res = await fetch(`${API_BASE_URL}/vendors/${id}/`, {
+  const res = await fetch(`${contentBase()}/vendors/${id}/`, {
     method: "PATCH",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -79,7 +79,7 @@ export async function updateVendor(id: number, data: Partial<Omit<Vendor, 'id'>>
 }
 
 export async function deleteVendor(id: number): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/vendors/${id}/`, {
+  const res = await fetch(`${contentBase()}/vendors/${id}/`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -97,7 +97,7 @@ export async function fetchVendorProducts(opts: { page?: number; pageSize?: numb
   params.set("page_size", String(opts.pageSize ?? 20));
   if (opts.vendor) params.set("vendor", String(opts.vendor));
   if (opts.asset) params.set("asset", String(opts.asset));
-  const res = await fetch(`${API_BASE_URL}/vendor-products/?${params}`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/vendor-products/?${params}`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch vendor products: ${res.status}`);
@@ -106,7 +106,7 @@ export async function fetchVendorProducts(opts: { page?: number; pageSize?: numb
 }
 
 export async function createVendorProduct(data: { asset_id: number; vendor_id: number; sku?: string; cost: string; lead_time_days?: number; url?: string }): Promise<VendorProduct> {
-  const res = await fetch(`${API_BASE_URL}/vendor-products/`, {
+  const res = await fetch(`${contentBase()}/vendor-products/`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -119,7 +119,7 @@ export async function createVendorProduct(data: { asset_id: number; vendor_id: n
 }
 
 export async function updateVendorProduct(id: number, data: Partial<{ sku: string; cost: string; lead_time_days: number; url: string }>): Promise<VendorProduct> {
-  const res = await fetch(`${API_BASE_URL}/vendor-products/${id}/`, {
+  const res = await fetch(`${contentBase()}/vendor-products/${id}/`, {
     method: "PATCH",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -132,7 +132,7 @@ export async function updateVendorProduct(id: number, data: Partial<{ sku: strin
 }
 
 export async function deleteVendorProduct(id: number): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/vendor-products/${id}/`, {
+  const res = await fetch(`${contentBase()}/vendor-products/${id}/`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });

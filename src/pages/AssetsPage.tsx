@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import {
   fetchAssets,
   fetchAllCategories,
@@ -13,6 +13,7 @@ import { DataTable, type ColumnDef } from "../components/DataTable.tsx";
 import { AssetCatalogGrid } from "../components/AssetCatalogGrid.tsx";
 import { DetailModal } from "../components/DetailModal.tsx";
 import { usePageTitle } from "../hooks/usePageTitle.ts";
+import {useCanEdit, useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 type ViewMode = "table" | "catalog";
 
@@ -23,7 +24,8 @@ interface SortConfig {
 
 export function AssetsPage() {
   usePageTitle("Assets");
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
+  const canEdit = useCanEdit();
 
   const [assets, setAssets] = useState<Asset[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -195,7 +197,7 @@ export function AssetsPage() {
     {
       key: "id",
       header: "",
-      render: (asset) => (
+      render: (asset) => canEdit && (
         <button
           onClick={(e) => { e.stopPropagation(); navigate(`/assets/${asset.id}/edit`); }}
           className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
@@ -319,12 +321,14 @@ export function AssetsPage() {
             </button>
           </div>
 
+          {canEdit && (
           <button
             onClick={() => navigate("/assets/new")}
             className="px-3 py-2 text-sm font-medium rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition-colors"
           >
             + New Asset
           </button>
+          )}
         </div>
       </div>
 
@@ -344,7 +348,7 @@ export function AssetsPage() {
         <AssetCatalogGrid
           assets={assets}
           onSelect={(asset) => setSelectedAsset(asset)}
-          onEdit={(asset) => navigate(`/assets/${asset.id}/edit`)}
+          onEdit={canEdit ? (asset) => navigate(`/assets/${asset.id}/edit`) : undefined}
         />
       )}
 
@@ -356,7 +360,7 @@ export function AssetsPage() {
         open={!!selectedAsset}
         item={selectedAsset}
         onClose={() => setSelectedAsset(null)}
-        onEdit={selectedAsset ? () => navigate(`/assets/${selectedAsset.id}/edit`) : undefined}
+        onEdit={selectedAsset && canEdit ? () => navigate(`/assets/${selectedAsset.id}/edit`) : undefined}
         title={
           selectedAsset
             ? selectedAsset.name || selectedAsset.type_id || "Asset details"

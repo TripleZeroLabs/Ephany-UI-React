@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import {useParams} from "react-router-dom";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { ManufacturerForm, type ManufacturerFormValues } from "../components/forms/ManufacturerForm";
+import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 import {
   fetchManufacturer,
   createManufacturer,
@@ -23,7 +24,7 @@ function parseErrors(err: unknown): string {
 
 export function ManufacturerFormPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
   const isEdit = Boolean(id);
 
   const [values, setValues] = useState<ManufacturerFormValues>({ name: "", url: "", logo: null });

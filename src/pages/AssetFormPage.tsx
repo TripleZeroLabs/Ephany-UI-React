@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import {useParams} from "react-router-dom";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { FormField } from "../components/FormField";
 import { RelationshipField } from "../components/RelationshipField";
@@ -21,6 +21,7 @@ import {
   type AssetFile,
 } from "../api/assets";
 import { fetchManufacturers, createManufacturer as apiCreateManufacturer } from "../api/manufacturers";
+import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 function parseErrors(err: unknown): string {
   try {
@@ -36,7 +37,7 @@ function parseErrors(err: unknown): string {
 
 export function AssetFormPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
   const isEdit = Boolean(id);
 
   // Core fields

@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import {useParams} from "react-router-dom";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { AttributeForm, type AttributeFormValues } from "../components/forms/AttributeForm";
 import { fetchAttribute, createAttribute, updateAttribute, deleteAttribute } from "../api/assets";
+import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 function parseErrors(err: unknown): string {
   try {
@@ -25,7 +26,7 @@ const DEFAULTS: AttributeFormValues = {
 
 export function AttributeFormPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
   const isEdit = Boolean(id);
 
   const [values, setValues] = useState<AttributeFormValues>(DEFAULTS);

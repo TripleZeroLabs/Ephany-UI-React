@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import { DataTable, type ColumnDef } from "../components/DataTable.tsx";
 import { fetchAssetFiles, type AssetFile } from "../api/assets.ts";
 import { usePageTitle } from "../hooks/usePageTitle.ts";
+import {useCanEdit, useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 export function AssetFilesPage() {
   usePageTitle("Asset Files");
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
+  const canEdit = useCanEdit();
 
   const [files, setFiles] = useState<AssetFile[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -51,7 +53,7 @@ export function AssetFilesPage() {
     {
       key: "id",
       header: "",
-      render: (f) => (
+      render: (f) => canEdit && (
         <button
           onClick={(e) => { e.stopPropagation(); navigate(`/files/${f.id}/edit`); }}
           className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
@@ -91,7 +93,9 @@ export function AssetFilesPage() {
     <div>
       <div className="flex items-center justify-between pt-4">
         <div />
+        {canEdit && (
         <button onClick={() => navigate("/files/new")} className="ml-4 shrink-0 px-3 py-2 text-sm font-medium rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">+ Upload File</button>
+        )}
       </div>
       <PaginationBar />
       <DataTable rows={files} columns={columns} getRowKey={(f) => f.id} onRowClick={(f) => navigate(`/files/${f.id}/edit`)} />

@@ -68,8 +68,8 @@ export interface PaginatedResponse<T> {
 }
 
 import { getAuthHeaders, handleAuthError } from "./authHeaders";
+import { contentBase } from "./http";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 export type FetchProjectsOptions = {
     page?: number;
@@ -94,7 +94,7 @@ export async function fetchProjects(
     if (opts.search) params.set("search", opts.search);
     if (opts.ordering) params.set("ordering", opts.ordering);
 
-    const url = `${API_BASE_URL}/projects/?${params.toString()}`;
+    const url = `${contentBase()}/projects/?${params.toString()}`;
 
     const res = await fetch(url, {headers: getAuthHeaders()});
     if (!res.ok) {
@@ -108,7 +108,7 @@ export async function fetchProjects(
  * Fetches details for a single project.
  */
 export async function fetchProjectDetail(id: number): Promise<Project> {
-    const url = `${API_BASE_URL}/projects/${id}/`;
+    const url = `${contentBase()}/projects/${id}/`;
     const res = await fetch(url, {headers: getAuthHeaders()});
     if (!res.ok) {
       handleAuthError(res);
@@ -127,7 +127,7 @@ export async function fetchSnapshotsForProject(
     params.set("project", String(projectId));
     params.set("page_size", "100");
 
-    const url = `${API_BASE_URL}/snapshots/?${params.toString()}`;
+    const url = `${contentBase()}/snapshots/?${params.toString()}`;
 
     const res = await fetch(url, {headers: getAuthHeaders()});
     if (!res.ok) {
@@ -143,7 +143,7 @@ export async function fetchSnapshotsForProject(
  * Fetches a single snapshot's details by ID.
  */
 export async function fetchSnapshotDetail(id: number): Promise<Snapshot> {
-    const url = `${API_BASE_URL}/snapshots/${id}/`;
+    const url = `${contentBase()}/snapshots/${id}/`;
 
     const res = await fetch(url, {headers: getAuthHeaders()});
     if (!res.ok) {
@@ -163,7 +163,7 @@ export async function fetchInstancesForSnapshot(
     params.set("snapshot", String(snapshotId));
     params.set("page_size", "1000");
 
-    const url = `${API_BASE_URL}/instances/?${params.toString()}`;
+    const url = `${contentBase()}/instances/?${params.toString()}`;
 
     const res = await fetch(url, {headers: getAuthHeaders()});
     if (!res.ok) {
@@ -178,7 +178,7 @@ export async function fetchInstancesForSnapshot(
 // --- Project CRUD ---
 
 export async function createProject(data: FormData): Promise<Project> {
-    const res = await fetch(`${API_BASE_URL}/projects/`, {
+    const res = await fetch(`${contentBase()}/projects/`, {
         method: "POST",
         headers: getAuthHeaders(false),
         body: data,
@@ -191,7 +191,7 @@ export async function createProject(data: FormData): Promise<Project> {
 }
 
 export async function updateProject(id: number, data: FormData): Promise<Project> {
-    const res = await fetch(`${API_BASE_URL}/projects/${id}/`, {
+    const res = await fetch(`${contentBase()}/projects/${id}/`, {
         method: "PATCH",
         headers: getAuthHeaders(false),
         body: data,
@@ -204,7 +204,7 @@ export async function updateProject(id: number, data: FormData): Promise<Project
 }
 
 export async function deleteProject(id: number): Promise<void> {
-    const res = await fetch(`${API_BASE_URL}/projects/${id}/`, {
+    const res = await fetch(`${contentBase()}/projects/${id}/`, {
         method: "DELETE",
         headers: getAuthHeaders(),
     });
@@ -217,7 +217,7 @@ export async function deleteProject(id: number): Promise<void> {
 // --- Snapshot CRUD ---
 
 export async function fetchSnapshot(id: number): Promise<Snapshot> {
-    const res = await fetch(`${API_BASE_URL}/snapshots/${id}/`, { headers: getAuthHeaders() });
+    const res = await fetch(`${contentBase()}/snapshots/${id}/`, { headers: getAuthHeaders() });
     if (!res.ok) {
       handleAuthError(res);
       throw new Error(`Failed to fetch snapshot: ${res.status}`);
@@ -226,7 +226,7 @@ export async function fetchSnapshot(id: number): Promise<Snapshot> {
 }
 
 export async function createSnapshot(data: { project: number; name: string; date: string }): Promise<Snapshot> {
-    const res = await fetch(`${API_BASE_URL}/snapshots/`, {
+    const res = await fetch(`${contentBase()}/snapshots/`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(data),
@@ -239,7 +239,7 @@ export async function createSnapshot(data: { project: number; name: string; date
 }
 
 export async function updateSnapshot(id: number, data: Partial<{ project: number; name: string; date: string }>): Promise<Snapshot> {
-    const res = await fetch(`${API_BASE_URL}/snapshots/${id}/`, {
+    const res = await fetch(`${contentBase()}/snapshots/${id}/`, {
         method: "PATCH",
         headers: getAuthHeaders(),
         body: JSON.stringify(data),
@@ -252,7 +252,7 @@ export async function updateSnapshot(id: number, data: Partial<{ project: number
 }
 
 export async function deleteSnapshot(id: number): Promise<void> {
-    const res = await fetch(`${API_BASE_URL}/snapshots/${id}/`, {
+    const res = await fetch(`${contentBase()}/snapshots/${id}/`, {
         method: "DELETE",
         headers: getAuthHeaders(),
     });
@@ -265,7 +265,7 @@ export async function deleteSnapshot(id: number): Promise<void> {
 // --- AssetInstance CRUD ---
 
 export async function fetchInstance(id: number): Promise<AssetInstance> {
-    const res = await fetch(`${API_BASE_URL}/instances/${id}/`, { headers: getAuthHeaders() });
+    const res = await fetch(`${contentBase()}/instances/${id}/`, { headers: getAuthHeaders() });
     if (!res.ok) {
       handleAuthError(res);
       throw new Error(`Failed to fetch instance: ${res.status}`);
@@ -274,7 +274,7 @@ export async function fetchInstance(id: number): Promise<AssetInstance> {
 }
 
 export async function createInstance(data: { snapshot: number; asset: number; instance_id?: string; location?: string; custom_fields?: Record<string, unknown> }): Promise<AssetInstance> {
-    const res = await fetch(`${API_BASE_URL}/instances/`, {
+    const res = await fetch(`${contentBase()}/instances/`, {
         method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(data),
@@ -287,7 +287,7 @@ export async function createInstance(data: { snapshot: number; asset: number; in
 }
 
 export async function updateInstance(id: number, data: Partial<{ instance_id: string; location: string; custom_fields: Record<string, unknown> }>): Promise<AssetInstance> {
-    const res = await fetch(`${API_BASE_URL}/instances/${id}/`, {
+    const res = await fetch(`${contentBase()}/instances/${id}/`, {
         method: "PATCH",
         headers: getAuthHeaders(),
         body: JSON.stringify(data),
@@ -300,7 +300,7 @@ export async function updateInstance(id: number, data: Partial<{ instance_id: st
 }
 
 export async function deleteInstance(id: number): Promise<void> {
-    const res = await fetch(`${API_BASE_URL}/instances/${id}/`, {
+    const res = await fetch(`${contentBase()}/instances/${id}/`, {
         method: "DELETE",
         headers: getAuthHeaders(),
     });

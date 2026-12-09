@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL as string;
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "/api";
 
 export interface AuthUser {
   token: string;
@@ -51,6 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("authToken");
     localStorage.removeItem("authUserId");
     localStorage.removeItem("authEmail");
+    localStorage.removeItem("activeWorkspace");
     setUser(null);
   }
 

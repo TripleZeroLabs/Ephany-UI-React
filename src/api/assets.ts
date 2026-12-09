@@ -93,8 +93,8 @@ export interface AssetAttribute {
 }
 
 import { getAuthHeaders, handleAuthError } from "./authHeaders";
+import { contentBase } from "./http";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 export type FetchAssetsOptions = {
   page?: number;
@@ -123,7 +123,7 @@ export async function fetchAssets(
   if (opts.manufacturerName) params.set("manufacturer__name", opts.manufacturerName);
   if (opts.ordering) params.set("ordering", opts.ordering);
 
-  const url = `${API_BASE_URL}/assets/?${params.toString()}`;
+  const url = `${contentBase()}/assets/?${params.toString()}`;
 
   const res = await fetch(url, { headers: getAuthHeaders() });
   if (!res.ok) {
@@ -137,7 +137,7 @@ export async function fetchAssets(
  * NEW: Fetches a single Asset Instance with all its nested components.
  */
 export async function fetchAssetInstance(id: number): Promise<AssetInstance> {
-  const url = `${API_BASE_URL}/instances/${id}/`;
+  const url = `${contentBase()}/instances/${id}/`;
   const res = await fetch(url, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
@@ -150,7 +150,7 @@ export async function fetchAssetInstance(id: number): Promise<AssetInstance> {
  * Fetches AssetCategories for filter dropdowns.
  */
 export async function fetchAllCategories(): Promise<AssetCategory[]> {
-  const url = `${API_BASE_URL}/assets/all_categories/`;
+  const url = `${contentBase()}/assets/all_categories/`;
   const res = await fetch(url, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
@@ -163,7 +163,7 @@ export async function fetchAllCategories(): Promise<AssetCategory[]> {
  * Fetches Manufacturers for filter dropdowns.
  */
 export async function fetchAllManufacturers(): Promise<AssetManufacturer[]> {
-  const url = `${API_BASE_URL}/assets/all_manufacturers/`;
+  const url = `${contentBase()}/assets/all_manufacturers/`;
   const res = await fetch(url, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
@@ -175,7 +175,7 @@ export async function fetchAllManufacturers(): Promise<AssetManufacturer[]> {
 // --- Asset CRUD ---
 
 export async function fetchAsset(id: number): Promise<Asset> {
-  const res = await fetch(`${API_BASE_URL}/assets/${id}/`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/assets/${id}/`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch asset: ${res.status}`);
@@ -184,7 +184,7 @@ export async function fetchAsset(id: number): Promise<Asset> {
 }
 
 export async function createAsset(data: FormData): Promise<Asset> {
-  const res = await fetch(`${API_BASE_URL}/assets/`, {
+  const res = await fetch(`${contentBase()}/assets/`, {
     method: "POST",
     headers: getAuthHeaders(false),
     body: data,
@@ -197,7 +197,7 @@ export async function createAsset(data: FormData): Promise<Asset> {
 }
 
 export async function updateAsset(id: number, data: FormData): Promise<Asset> {
-  const res = await fetch(`${API_BASE_URL}/assets/${id}/`, {
+  const res = await fetch(`${contentBase()}/assets/${id}/`, {
     method: "PATCH",
     headers: getAuthHeaders(false),
     body: data,
@@ -210,7 +210,7 @@ export async function updateAsset(id: number, data: FormData): Promise<Asset> {
 }
 
 export async function deleteAsset(id: number): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/assets/${id}/`, {
+  const res = await fetch(`${contentBase()}/assets/${id}/`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -223,7 +223,7 @@ export async function deleteAsset(id: number): Promise<void> {
 // --- AssetCategory CRUD ---
 
 export async function fetchCategory(id: number): Promise<AssetCategory> {
-  const res = await fetch(`${API_BASE_URL}/categories/${id}/`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/categories/${id}/`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch category: ${res.status}`);
@@ -232,7 +232,7 @@ export async function fetchCategory(id: number): Promise<AssetCategory> {
 }
 
 export async function createCategory(data: { name: string; description?: string }): Promise<AssetCategory> {
-  const res = await fetch(`${API_BASE_URL}/categories/`, {
+  const res = await fetch(`${contentBase()}/categories/`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -245,7 +245,7 @@ export async function createCategory(data: { name: string; description?: string 
 }
 
 export async function updateCategory(id: number, data: { name?: string; description?: string }): Promise<AssetCategory> {
-  const res = await fetch(`${API_BASE_URL}/categories/${id}/`, {
+  const res = await fetch(`${contentBase()}/categories/${id}/`, {
     method: "PATCH",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -258,7 +258,7 @@ export async function updateCategory(id: number, data: { name?: string; descript
 }
 
 export async function deleteCategory(id: number): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/categories/${id}/`, {
+  const res = await fetch(`${contentBase()}/categories/${id}/`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -274,7 +274,7 @@ export async function fetchAssetFiles(opts: { page?: number; pageSize?: number }
   const params = new URLSearchParams();
   params.set("page", String(opts.page ?? 1));
   params.set("page_size", String(opts.pageSize ?? 20));
-  const res = await fetch(`${API_BASE_URL}/files/?${params}`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/files/?${params}`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch files: ${res.status}`);
@@ -283,7 +283,7 @@ export async function fetchAssetFiles(opts: { page?: number; pageSize?: number }
 }
 
 export async function fetchAssetFileRecord(id: number): Promise<AssetFile> {
-  const res = await fetch(`${API_BASE_URL}/files/${id}/`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/files/${id}/`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch file: ${res.status}`);
@@ -292,7 +292,7 @@ export async function fetchAssetFileRecord(id: number): Promise<AssetFile> {
 }
 
 export async function createAssetFile(data: FormData): Promise<AssetFile> {
-  const res = await fetch(`${API_BASE_URL}/files/`, {
+  const res = await fetch(`${contentBase()}/files/`, {
     method: "POST",
     headers: getAuthHeaders(false),
     body: data,
@@ -305,7 +305,7 @@ export async function createAssetFile(data: FormData): Promise<AssetFile> {
 }
 
 export async function updateAssetFile(id: number, data: FormData): Promise<AssetFile> {
-  const res = await fetch(`${API_BASE_URL}/files/${id}/`, {
+  const res = await fetch(`${contentBase()}/files/${id}/`, {
     method: "PATCH",
     headers: getAuthHeaders(false),
     body: data,
@@ -318,7 +318,7 @@ export async function updateAssetFile(id: number, data: FormData): Promise<Asset
 }
 
 export async function deleteAssetFile(id: number): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/files/${id}/`, {
+  const res = await fetch(`${contentBase()}/files/${id}/`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
@@ -331,7 +331,7 @@ export async function deleteAssetFile(id: number): Promise<void> {
 // --- AssetAttribute CRUD ---
 
 export async function fetchAllAttributes(): Promise<AssetAttribute[]> {
-  const res = await fetch(`${API_BASE_URL}/attributes/?page_size=200`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/attributes/?page_size=200`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch attributes: ${res.status}`);
@@ -345,7 +345,7 @@ export async function fetchAttributes(opts: { page?: number; pageSize?: number; 
   params.set("page", String(opts.page ?? 1));
   params.set("page_size", String(opts.pageSize ?? 20));
   if (opts.search) params.set("search", opts.search);
-  const res = await fetch(`${API_BASE_URL}/attributes/?${params}`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/attributes/?${params}`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch attributes: ${res.status}`);
@@ -354,7 +354,7 @@ export async function fetchAttributes(opts: { page?: number; pageSize?: number; 
 }
 
 export async function fetchAttribute(id: number): Promise<AssetAttribute> {
-  const res = await fetch(`${API_BASE_URL}/attributes/${id}/`, { headers: getAuthHeaders() });
+  const res = await fetch(`${contentBase()}/attributes/${id}/`, { headers: getAuthHeaders() });
   if (!res.ok) {
     handleAuthError(res);
     throw new Error(`Failed to fetch attribute: ${res.status}`);
@@ -363,7 +363,7 @@ export async function fetchAttribute(id: number): Promise<AssetAttribute> {
 }
 
 export async function createAttribute(data: Omit<AssetAttribute, 'id'>): Promise<AssetAttribute> {
-  const res = await fetch(`${API_BASE_URL}/attributes/`, {
+  const res = await fetch(`${contentBase()}/attributes/`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -376,7 +376,7 @@ export async function createAttribute(data: Omit<AssetAttribute, 'id'>): Promise
 }
 
 export async function updateAttribute(id: number, data: Partial<Omit<AssetAttribute, 'id'>>): Promise<AssetAttribute> {
-  const res = await fetch(`${API_BASE_URL}/attributes/${id}/`, {
+  const res = await fetch(`${contentBase()}/attributes/${id}/`, {
     method: "PATCH",
     headers: getAuthHeaders(),
     body: JSON.stringify(data),
@@ -389,7 +389,7 @@ export async function updateAttribute(id: number, data: Partial<Omit<AssetAttrib
 }
 
 export async function deleteAttribute(id: number): Promise<void> {
-  const res = await fetch(`${API_BASE_URL}/attributes/${id}/`, {
+  const res = await fetch(`${contentBase()}/attributes/${id}/`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });

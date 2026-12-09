@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
+import { useActiveWorkspace, useCanEdit } from "../hooks/useWorkspaceNavigate";
 
 type Props = {
   title: string;
@@ -12,6 +13,9 @@ type Props = {
 
 export function FormPageLayout({ title, onSubmit, onDelete, submitting, error, children }: Props) {
   const navigate = useNavigate();
+  // Viewers get the record read-only: the API would refuse their changes (403).
+  const canEdit = useCanEdit();
+  const workspace = useActiveWorkspace();
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -32,12 +36,20 @@ export function FormPageLayout({ title, onSubmit, onDelete, submitting, error, c
         </div>
       )}
 
-      <form onSubmit={onSubmit} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 p-6 space-y-5">
-        {children}
+      {!canEdit && (
+        <div className="mb-4 p-3 rounded-md bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-300">
+          You are a Viewer in {workspace?.name ?? "this workspace"}, so this is read-only.
+        </div>
+      )}
+
+      <form onSubmit={canEdit ? onSubmit : (e) => e.preventDefault()} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 p-6 space-y-5">
+        <fieldset disabled={!canEdit} className="min-w-0 space-y-5">
+          {children}
+        </fieldset>
 
         <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
           <div>
-            {onDelete && (
+            {onDelete && canEdit && (
               <button
                 type="button"
                 onClick={onDelete}
@@ -55,6 +67,7 @@ export function FormPageLayout({ title, onSubmit, onDelete, submitting, error, c
             >
               Cancel
             </button>
+            {canEdit && (
             <button
               type="submit"
               disabled={submitting}
@@ -62,6 +75,7 @@ export function FormPageLayout({ title, onSubmit, onDelete, submitting, error, c
             >
               {submitting ? "Saving…" : "Save"}
             </button>
+            )}
           </div>
         </div>
       </form>

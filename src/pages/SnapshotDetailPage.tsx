@@ -1,5 +1,5 @@
 import {useEffect, useState, useMemo, Fragment} from "react";
-import {useParams, Link, useNavigate} from "react-router-dom";
+import {useParams, Link} from "react-router-dom";
 import {
     PieChart,
     Pie,
@@ -18,6 +18,7 @@ import {
 import {type Asset} from "../api/assets";
 import {DetailModal} from "../components/DetailModal";
 import {usePageTitle} from "../hooks/usePageTitle.ts";
+import {useCanEdit, useWorkspaceNavigate, useWorkspacePath} from "../hooks/useWorkspaceNavigate";
 
 // --- TYPES ---
 type FlatSortKey = keyof AssetInstance | "asset_name" | "type_id" | "manufacturer" | "merch_category";
@@ -107,7 +108,9 @@ export function SnapshotDetailView() {
     usePageTitle("Project Snapshot");
 
     const {id, tab} = useParams<{ id: string; tab?: string }>();
-    const navigate = useNavigate();
+    const navigate = useWorkspaceNavigate();
+    const wsPath = useWorkspacePath();
+    const canEdit = useCanEdit();
 
     const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
     const [project, setProject] = useState<Project | null>(null);
@@ -377,19 +380,21 @@ export function SnapshotDetailView() {
                 <div className="text-right">
                     <nav
                         className="text-[10px] font-bold uppercase tracking-widest text-slate-400 flex items-center justify-end gap-2 mb-1">
-                        <Link to="/projects" className="hover:text-indigo-600 transition-colors">Projects</Link>
+                        <Link to={wsPath("/projects")} className="hover:text-indigo-600 transition-colors">Projects</Link>
                         <span>/</span> <span>{project.name}</span>
                     </nav>
                     <div className="flex items-baseline justify-end gap-3">
                         <h1 className="text-2xl text-slate-800 dark:text-white font-bold tracking-tight">{snapshot.name}</h1>
                         <span
                             className="text-xs font-medium text-slate-400 dark:text-slate-500">{new Date(snapshot.date).toLocaleDateString()}</span>
+                        {canEdit && (
                         <button
                             onClick={() => navigate(`/snapshots/${snapshot.id}/edit`)}
                             className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                         >
                             Edit Snapshot
                         </button>
+                        )}
                     </div>
                 </div>
             </div>
@@ -562,12 +567,14 @@ export function SnapshotDetailView() {
                                         <td className="px-6 py-4 font-bold text-slate-900 dark:text-white text-sm">{inst.asset_details.name}</td>
                                         <td className="px-6 py-4 text-xs font-bold text-slate-500">{inst.location || "—"}</td>
                                         <td className="px-6 py-4">
+                                            {canEdit && (
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); navigate(`/instances/${inst.id}/edit`); }}
                                                 className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                                             >
                                                 Edit
                                             </button>
+                                            )}
                                         </td>
                                     </tr>
                                 ))}

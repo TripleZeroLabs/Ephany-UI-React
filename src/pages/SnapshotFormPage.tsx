@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import {useParams, useSearchParams} from "react-router-dom";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { FormField } from "../components/FormField";
 import { RelationshipField } from "../components/RelationshipField";
 import { QuickCreateModal } from "../components/QuickCreateModal";
+import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 import {
   fetchSnapshot,
   createSnapshot,
@@ -28,7 +29,7 @@ function parseErrors(err: unknown): string {
 export function SnapshotFormPage() {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
   const isEdit = Boolean(id);
 
   const [projectId, setProjectId] = useState<number | null>(

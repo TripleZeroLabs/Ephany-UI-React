@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import { DataTable, type ColumnDef } from "../components/DataTable.tsx";
 import { FiltersPanel } from "../components/FiltersPanel.tsx";
 import { fetchManufacturers, type Manufacturer } from "../api/manufacturers.ts";
 import { usePageTitle } from "../hooks/usePageTitle.ts";
+import {useCanEdit, useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 export function ManufacturersPage() {
   usePageTitle("Manufacturers");
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
+  const canEdit = useCanEdit();
 
   // Data state
   const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
@@ -113,7 +115,7 @@ export function ManufacturersPage() {
     {
       key: "id",
       header: "",
-      render: (m) => (
+      render: (m) => canEdit && (
         <button
           onClick={(e) => { e.stopPropagation(); navigate(`/manufacturers/${m.id}/edit`); }}
           className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
@@ -203,12 +205,14 @@ export function ManufacturersPage() {
           onSearchChange={handleSearchChange}
           searchPlaceholder="Search manufacturers…"
         />
+        {canEdit && (
         <button
           onClick={() => navigate("/manufacturers/new")}
           className="ml-4 shrink-0 px-3 py-2 text-sm font-medium rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition-colors"
         >
           + New Manufacturer
         </button>
+        )}
       </div>
 
       <PaginationBar />

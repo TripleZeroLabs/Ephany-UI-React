@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import {useParams} from "react-router-dom";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { FormField } from "../components/FormField";
 import { fetchInstance, updateInstance } from "../api/projects";
 import { fetchAllAttributes, type AssetAttribute } from "../api/assets";
+import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 function parseErrors(err: unknown): string {
   try {
@@ -19,7 +20,7 @@ function parseErrors(err: unknown): string {
 
 export function AssetInstanceFormPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
 
   const [instanceId, setInstanceId] = useState("");
   const [location, setLocation] = useState("");

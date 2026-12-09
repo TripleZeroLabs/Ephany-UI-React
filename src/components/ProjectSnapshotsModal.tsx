@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import { type Project, type Snapshot, fetchSnapshotsForProject } from "../api/projects";
+import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 type ProjectSnapshotsModalProps = {
   project: Project | null;
@@ -8,7 +9,7 @@ type ProjectSnapshotsModalProps = {
 };
 
 export function ProjectSnapshotsModal({ project, onClose }: ProjectSnapshotsModalProps) {
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
   const [snapshots, setSnapshots] = useState<Snapshot[]>([]);
   const [loading, setLoading] = useState(false);
 

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import { DataTable, type ColumnDef } from "../components/DataTable.tsx";
 import { FiltersPanel } from "../components/FiltersPanel.tsx";
 import { fetchProjects, type Project } from "../api/projects.ts";
 import { ProjectSnapshotsModal } from "../components/ProjectSnapshotsModal.tsx";
 import { usePageTitle } from "../hooks/usePageTitle.ts";
+import {useCanEdit, useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
 // --- TYPES ---
 interface SortConfig {
@@ -14,7 +15,8 @@ interface SortConfig {
 
 export function ProjectsPage() {
   usePageTitle("Projects");
-  const navigate = useNavigate();
+  const navigate = useWorkspaceNavigate();
+  const canEdit = useCanEdit();
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -131,7 +133,7 @@ export function ProjectsPage() {
     {
       key: "id",
       header: "",
-      render: (p: Project) => (
+      render: (p: Project) => canEdit && (
         <button
           onClick={(e) => { e.stopPropagation(); navigate(`/projects/${p.id}/edit`); }}
           className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
@@ -191,12 +193,14 @@ export function ProjectsPage() {
           }}
           searchPlaceholder="Search projects by name or job ID..."
         />
+        {canEdit && (
         <button
           onClick={() => navigate("/projects/new")}
           className="ml-4 shrink-0 px-3 py-2 text-sm font-medium rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition-colors"
         >
           + New Project
         </button>
+        )}
       </div>
 
       <PaginationBar />
