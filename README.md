@@ -185,7 +185,7 @@ when a new build is deployed.
 
 # Versions and releases
 
-The footer shows both versions, for example `UI v0.2.0 · API v0.2.0`. Hover
+The footer shows both versions, for example `UI v0.3.0 · API v0.3.0`. Hover
 over it to see the commit each one was built from.
 
 - **UI version:** `"version"` in `package.json`. The commit comes from the
