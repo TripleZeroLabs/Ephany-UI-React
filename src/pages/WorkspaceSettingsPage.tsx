@@ -18,7 +18,7 @@ import {
 } from "../api/workspaces";
 
 const inputClass =
-  "border border-slate-300 dark:border-slate-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+  "border border-slate-300 dark:border-slate-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500";
 
 const sectionClass = "rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900";
 
@@ -185,7 +185,7 @@ export function WorkspaceSettingsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">{workspace.name}</h1>
           {workspace.is_open && (
-            <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+            <span className="rounded-sm bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
               Shared with everyone
             </span>
           )}

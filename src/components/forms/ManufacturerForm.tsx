@@ -39,7 +39,7 @@ export function ManufacturerForm({ values, onChange, errors }: Props) {
           type="file"
           accept="image/*"
           onChange={(e) => onChange("logo", e.target.files?.[0] ?? null)}
-          className="text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+          className="text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-sm file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
         />
         {errors.logo && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{errors.logo}</p>}
       </div>

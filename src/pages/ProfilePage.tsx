@@ -5,7 +5,7 @@ import { errorMessage } from "../api/http";
 import { UNIT_CHOICES, fetchProfile, updateProfile, type UserProfile, type UserSettings } from "../api/users";
 
 const inputClass =
-  "w-full border border-slate-300 dark:border-slate-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60";
+  "w-full border border-slate-300 dark:border-slate-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 disabled:opacity-60";
 const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1";
 const sectionClass = "rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900";
 const buttonClass =

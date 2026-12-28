@@ -36,7 +36,7 @@ export function DataTable<T extends object>({
     onSort,
 }: DataTableProps<T>) {
     return (
-       <section className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
+       <section className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs">
           <table className="min-w-full border-collapse text-sm">
              <thead className="bg-slate-50 dark:bg-slate-800">
                 <tr>

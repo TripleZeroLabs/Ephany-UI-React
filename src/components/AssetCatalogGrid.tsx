@@ -24,7 +24,7 @@ export function AssetCatalogGrid({ assets, onSelect, onEdit }: AssetCatalogGridP
           <div
             key={asset.id}
             onClick={() => onSelect(asset)}
-            className="group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+            className="group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
           >
             {/* Thumbnail */}
             <div className="aspect-square w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -60,7 +60,7 @@ export function AssetCatalogGrid({ assets, onSelect, onEdit }: AssetCatalogGridP
             {onEdit && (
             <button
               onClick={(e) => { e.stopPropagation(); onEdit(asset); }}
-              className="absolute right-1.5 top-1.5 rounded bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 opacity-0 shadow-sm ring-1 ring-slate-200 transition-opacity group-hover:opacity-100 dark:bg-slate-800/80 dark:text-slate-300 dark:ring-slate-600"
+              className="absolute right-1.5 top-1.5 rounded-sm bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 opacity-0 shadow-xs ring-1 ring-slate-200 transition-opacity group-hover:opacity-100 dark:bg-slate-800/80 dark:text-slate-300 dark:ring-slate-600"
             >
               Edit
             </button>

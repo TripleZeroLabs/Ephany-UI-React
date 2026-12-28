@@ -17,7 +17,7 @@ export function ProtectedLayout({ server }: Props) {
   return (
     <>
       <Header />
-      <main className="min-h-[calc(100vh-theme(spacing.16)-theme(spacing.12))]">
+      <main className="min-h-[calc(100vh-(--spacing(16))-(--spacing(12)))]">
         <Outlet />
       </main>
       <Footer server={server} />

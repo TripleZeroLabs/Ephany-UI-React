@@ -88,7 +88,7 @@ export function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
           {initial}
         </span>
-        <span className="hidden max-w-[10rem] truncate lg:block">{name}</span>
+        <span className="hidden max-w-40 truncate lg:block">{name}</span>
         <span className="text-[10px] text-slate-400" aria-hidden="true">▾</span>
       </button>
 

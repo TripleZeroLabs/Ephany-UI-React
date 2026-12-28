@@ -6,7 +6,7 @@ import { ROLE_LABELS, errorMessage } from "../api/workspaces";
 import { QuickCreateModal } from "./QuickCreateModal";
 
 const inputClass =
-  "w-full border border-slate-300 dark:border-slate-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+  "w-full border border-slate-300 dark:border-slate-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500";
 
 /**
  * Header menu: shows the active workspace, switches between the ones the user
@@ -95,7 +95,7 @@ export function WorkspaceSwitcher({ onNavigate }: { onNavigate?: () => void }) {
           aria-haspopup="menu"
           aria-expanded={open}
           title={error ?? undefined}
-          className="flex max-w-[14rem] items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 px-2 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/60 dark:hover:bg-slate-700/60 transition"
+          className="flex max-w-56 items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 px-2 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100/60 dark:hover:bg-slate-700/60 transition"
         >
           <span className="truncate">{label}</span>
           <span className="text-[10px] text-slate-400" aria-hidden="true">▾</span>
@@ -139,7 +139,7 @@ export function WorkspaceSwitcher({ onNavigate }: { onNavigate?: () => void }) {
                       <span className="w-3 text-xs">{active ? "✓" : ""}</span>
                       <span className="flex-1 truncate">{w.name}</span>
                       {w.role && (
-                        <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="shrink-0 rounded-sm bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                           {ROLE_LABELS[w.role]}
                         </span>
                       )}
@@ -210,14 +210,14 @@ export function WorkspaceSwitcher({ onNavigate }: { onNavigate?: () => void }) {
             <button
               type="button"
               onClick={() => setCreating(false)}
-              className="rounded border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-sm border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || !name.trim()}
-              className="rounded bg-indigo-600 px-3 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="rounded-sm bg-indigo-600 px-3 py-2 text-sm text-white hover:bg-indigo-700 disabled:opacity-50"
             >
               {submitting ? "Creating…" : "Create"}
             </button>

@@ -136,7 +136,7 @@ export function ProjectsPage() {
       render: (p: Project) => canEdit && (
         <button
           onClick={(e) => { e.stopPropagation(); navigate(`/projects/${p.id}/edit`); }}
-          className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          className="text-xs px-2 py-1 rounded-sm border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
         >
           Edit
         </button>

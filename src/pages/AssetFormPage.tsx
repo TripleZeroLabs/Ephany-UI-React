@@ -282,7 +282,7 @@ export function AssetFormPage() {
             type="file"
             accept="image/*"
             onChange={(e) => setCatalogImgFile(e.target.files?.[0] ?? null)}
-            className="text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+            className="text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-sm file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
           />
           {isEdit && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Leave blank to keep existing image.</p>}
         </div>
@@ -313,7 +313,7 @@ export function AssetFormPage() {
                         onChange={(e) =>
                           setCustomFields((prev) => ({ ...prev, [attr.name]: e.target.checked ? "true" : "false" }))
                         }
-                        className="rounded border-slate-300"
+                        className="rounded-sm border-slate-300"
                       />
                       <label htmlFor={`cf_${attr.name}`} className="text-sm text-slate-700 dark:text-slate-300">
                         {attr.name}
@@ -343,7 +343,7 @@ export function AssetFormPage() {
             <button
               type="button"
               onClick={() => { setQuickError(null); setShowNewFile(true); }}
-              className="text-xs px-2 py-1 rounded border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="text-xs px-2 py-1 rounded-sm border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
               + Upload New
             </button>
@@ -360,7 +360,7 @@ export function AssetFormPage() {
                       type="checkbox"
                       checked={selectedFileIds.includes(f.id)}
                       onChange={() => toggleFileId(f.id)}
-                      className="rounded border-slate-300"
+                      className="rounded-sm border-slate-300"
                     />
                     <span className="text-sm text-slate-700 dark:text-slate-300 flex-1 truncate">{name}</span>
                     <span className="text-xs text-slate-400">{f.category_display}</span>
@@ -382,8 +382,8 @@ export function AssetFormPage() {
             errors={{}}
           />
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setShowNewMfr(false)} className="px-3 py-2 text-sm rounded border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
-            <button type="submit" disabled={quickSubmitting} className="px-3 py-2 text-sm rounded bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50">
+            <button type="button" onClick={() => setShowNewMfr(false)} className="px-3 py-2 text-sm rounded-sm border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+            <button type="submit" disabled={quickSubmitting} className="px-3 py-2 text-sm rounded-sm bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50">
               {quickSubmitting ? "Creating…" : "Create"}
             </button>
           </div>
@@ -400,8 +400,8 @@ export function AssetFormPage() {
             errors={{}}
           />
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setShowNewCat(false)} className="px-3 py-2 text-sm rounded border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
-            <button type="submit" disabled={quickSubmitting} className="px-3 py-2 text-sm rounded bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50">
+            <button type="button" onClick={() => setShowNewCat(false)} className="px-3 py-2 text-sm rounded-sm border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+            <button type="submit" disabled={quickSubmitting} className="px-3 py-2 text-sm rounded-sm bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50">
               {quickSubmitting ? "Creating…" : "Create"}
             </button>
           </div>
@@ -418,8 +418,8 @@ export function AssetFormPage() {
             errors={{}}
           />
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setShowNewFile(false)} className="px-3 py-2 text-sm rounded border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
-            <button type="submit" disabled={quickSubmitting} className="px-3 py-2 text-sm rounded bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50">
+            <button type="button" onClick={() => setShowNewFile(false)} className="px-3 py-2 text-sm rounded-sm border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+            <button type="submit" disabled={quickSubmitting} className="px-3 py-2 text-sm rounded-sm bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50">
               {quickSubmitting ? "Uploading…" : "Upload"}
             </button>
           </div>

@@ -23,7 +23,7 @@ export function AssetFileForm({ values, onChange, errors, isEdit }: Props) {
           type="file"
           onChange={(e) => onChange("file", e.target.files?.[0] ?? null)}
           required={!isEdit}
-          className="text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+          className="text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-sm file:border-0 file:text-sm file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
         />
         {isEdit && (
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">

@@ -1,5 +1,14 @@
-main {
-	margin: 0 auto;
+/* In the base layer so Tailwind classes on an element win over these. */
+@layer base {
+	main {
+		margin: 0 auto;
+	}
+
+	th, td {
+		text-align: left;
+		white-space: nowrap;
+		padding: 0.4rem 0.6rem;
+	}
 }
 
 #root {
@@ -42,12 +51,6 @@ main {
 
 .read-the-docs {
 	color: #888;
-}
-
-th, td {
-	text-align: left;
-	white-space: nowrap;
-	padding: 0.4rem 0.6rem ;
 }
 
 section.filters {

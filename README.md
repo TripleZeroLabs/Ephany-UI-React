@@ -15,7 +15,7 @@ This repo is designed for clarity, extensibility, and rapid launch.
 - TypeScript-first codebase
 - Clean API client architecture (no fetch calls inside components)
 - Local environment configuration via `.env` (gitignored)
-- Vite proxy for seamless development against any API instance
+- Calls any Ephany Framework API directly, set by one environment variable
 - Optional mock-data mode for offline development
 - Simple structure that welcomes community contributions
 
@@ -24,8 +24,12 @@ This repo is designed for clarity, extensibility, and rapid launch.
 # Quickstart
 
 ## Prerequisites
-- Node.js 18+
-- npm 9+
+- Node.js 24 LTS (recommended), or 22.18 or newer on the 22 line. Node 18 and
+  20 are not supported by the current Vite and ESLint releases
+- npm 10+
+
+The app needs a browser from 2023 or later (Chrome 111, Safari 16.4 or
+Firefox 128, or newer), because it is styled with Tailwind CSS 4.
 
 ## Setup
 

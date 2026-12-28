@@ -67,13 +67,13 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
       const rounded = roundToHundredths(value);
       const unit = keyForUnits ? getUnitForField(keyForUnits) : null;
       return (
-        <span className="break-words whitespace-normal">
+        <span className="wrap-break-word whitespace-normal">
           {unit ? `${rounded}${unit}` : String(rounded)}
         </span>
       );
     }
     if (typeof value === "boolean") {
-      return <span className="break-words whitespace-normal">{String(value)}</span>;
+      return <span className="wrap-break-word whitespace-normal">{String(value)}</span>;
     }
     if (typeof value === "string") {
       const trimmed = value.trim();
@@ -96,13 +96,13 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
         const rounded = roundToHundredths(Number(trimmed));
         const unit = keyForUnits ? getUnitForField(keyForUnits) : null;
         return (
-          <span className="break-words whitespace-normal">
+          <span className="wrap-break-word whitespace-normal">
             {unit ? `${rounded}${unit}` : String(rounded)}
           </span>
         );
       }
 
-      return <span className="break-words whitespace-pre-wrap">{value}</span>;
+      return <span className="wrap-break-word whitespace-pre-wrap">{value}</span>;
     }
     return null;
   };
@@ -116,7 +116,7 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
     const scalar = formatScalar(value, keyForUnits);
     if (scalar !== null) return scalar;
     return (
-      <pre className="whitespace-pre-wrap break-words text-xs text-slate-800 dark:text-slate-200">
+      <pre className="whitespace-pre-wrap wrap-break-word text-xs text-slate-800 dark:text-slate-200">
         {JSON.stringify(value, null, 2)}
       </pre>
     );
@@ -142,9 +142,9 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
             {rows.map((r, i) => (
               <tr key={`${r.key}-${i}`} className="border-b border-slate-100 last:border-0 dark:border-slate-800">
                 <td className={`${KEY_COL} py-2 pr-3 align-top font-medium text-slate-600 dark:text-slate-300`}>
-                  <span className="block break-words whitespace-normal">{formatKey(r.key)}</span>
+                  <span className="block wrap-break-word whitespace-normal">{formatKey(r.key)}</span>
                 </td>
-                <td className="py-2 text-slate-900 dark:text-slate-100 break-words whitespace-normal">
+                <td className="py-2 text-slate-900 dark:text-slate-100 wrap-break-word whitespace-normal">
                   {r.value}
                 </td>
               </tr>
@@ -165,7 +165,7 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
       return (
         <div className="space-y-2">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Custom Fields</div>
-            <pre className="whitespace-pre-wrap break-words text-[11px] text-slate-700 dark:text-slate-200">{obj}</pre>
+            <pre className="whitespace-pre-wrap wrap-break-word text-[11px] text-slate-700 dark:text-slate-200">{obj}</pre>
         </div>
       );
     }
@@ -266,7 +266,7 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
 
     if (imgUrl) {
       return (
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50 shadow-xs dark:border-slate-700 dark:bg-slate-800">
           <img
             src={imgUrl}
             alt="Asset Catalog"
@@ -321,8 +321,8 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
 
   return (
     <>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-        <div className="fixed inset-0 bg-gray-900 bg-opacity-50 transition-opacity backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-gray-900/50 transition-opacity backdrop-blur-xs" onClick={onClose} aria-hidden="true" />
         <div className="relative flex w-full max-w-4xl flex-col rounded-lg bg-white shadow-2xl dark:bg-slate-900 max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-700">
             <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{title || "Details"}</h3>
@@ -353,9 +353,9 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
                           return (
                             <tr key={key} className="border-b border-slate-100 last:border-0 dark:border-slate-800">
                               <td className={`${KEY_COL} py-2 pr-3 align-top font-medium text-slate-600 dark:text-slate-300`}>
-                                <span className="block break-words whitespace-normal">{formatKey(labelKey)}</span>
+                                <span className="block wrap-break-word whitespace-normal">{formatKey(labelKey)}</span>
                               </td>
-                              <td className="py-2 text-slate-900 dark:text-slate-100 break-words whitespace-normal">
+                              <td className="py-2 text-slate-900 dark:text-slate-100 wrap-break-word whitespace-normal">
                                 {formatValue(value, labelKey)}
                               </td>
                             </tr>
@@ -382,10 +382,10 @@ export function DetailModal<T>({ open, item, onClose, onEdit, title }: DetailMod
           <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-700 dark:bg-slate-800/50 rounded-b-lg">
             <div>
               {onEdit && (
-                <button onClick={onEdit} className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">Edit</button>
+                <button onClick={onEdit} className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">Edit</button>
               )}
             </div>
-            <button onClick={onClose} className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600 transition-colors">Close</button>
+            <button onClick={onClose} className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-xs hover:bg-slate-50 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600 transition-colors">Close</button>
           </div>
         </div>
       </div>

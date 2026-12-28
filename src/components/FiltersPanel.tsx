@@ -51,7 +51,7 @@ export function FiltersPanel({
 							bg-white dark:bg-slate-900
 							px-3 py-2 text-sm
 							text-slate-900 dark:text-slate-100
-							shadow-sm
+							shadow-xs
 							placeholder:text-slate-400 dark:placeholder:text-slate-500
 							focus:border-slate-500 dark:focus:border-slate-400
 							focus:ring-2 focus:ring-slate-900/10 dark:focus:ring-slate-100/10
@@ -81,7 +81,7 @@ export function FiltersPanel({
 								bg-white dark:bg-slate-900
 								px-3 py-2 text-sm
 								text-slate-900 dark:text-slate-100
-								shadow-sm
+								shadow-xs
 								focus:border-slate-500 dark:focus:border-slate-400
 								focus:ring-2 focus:ring-slate-900/10 dark:focus:ring-slate-100/10
 							"

@@ -118,7 +118,7 @@ export function AssetInstanceFormPage() {
                       onChange={(e) =>
                         setCustomFields((prev) => ({ ...prev, [attr.name]: e.target.checked ? "true" : "false" }))
                       }
-                      className="rounded border-slate-300"
+                      className="rounded-sm border-slate-300"
                     />
                     <label htmlFor={`cf_${attr.name}`} className="text-sm text-slate-700 dark:text-slate-300">
                       {attr.name}

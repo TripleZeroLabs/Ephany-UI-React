@@ -390,7 +390,7 @@ export function SnapshotDetailView() {
                         {canEdit && (
                         <button
                             onClick={() => navigate(`/snapshots/${snapshot.id}/edit`)}
-                            className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                            className="text-xs px-2 py-1 rounded-sm border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                         >
                             Edit Snapshot
                         </button>
@@ -403,7 +403,7 @@ export function SnapshotDetailView() {
             {activeTab === "merch" && (
                 <div className="space-y-6 animate-fadeIn">
                     <div
-                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden p-6">
+                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden p-6">
                         <div className="flex flex-col lg:flex-row items-center justify-center gap-12 min-h-[320px]">
                             <div className="w-full lg:w-1/3 h-[300px] relative">
                                 <div
@@ -432,7 +432,7 @@ export function SnapshotDetailView() {
                                     <div key={item.name}
                                          className="flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/40 rounded-lg px-3 py-2 border border-slate-100 dark:border-slate-700/50 hover:border-indigo-100 transition-colors">
                                         <div className="flex items-center gap-2.5 truncate">
-                                            <div className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                                            <div className="w-2.5 h-2.5 rounded-full shrink-0"
                                                  style={{backgroundColor: activePalette[index % activePalette.length]}}/>
                                             <span
                                                 className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase truncate">{item.name}</span>
@@ -449,7 +449,7 @@ export function SnapshotDetailView() {
                                     key={val}
                                     type="button"
                                     onClick={() => setTopCount(val)}
-                                    className={`px-3 py-1 text-[10px] font-bold uppercase rounded border transition-colors ${topCount === val ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-200 text-slate-400 hover:text-indigo-600'}`}
+                                    className={`px-3 py-1 text-[10px] font-bold uppercase rounded-sm border transition-colors ${topCount === val ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-200 text-slate-400 hover:text-indigo-600'}`}
                                 >
                                     Top {val}
                                 </button>
@@ -459,16 +459,16 @@ export function SnapshotDetailView() {
 
                     {/* ASSET SCHEDULE */}
                     <div
-                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden p-6">
+                        className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden p-6">
                         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
                             <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500">Asset Schedule</h2>
                             <div className="flex rounded-lg bg-slate-200/50 dark:bg-slate-800 p-1">
                                 <button onClick={() => setMerchViewMode("grouped")}
-                                        className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${merchViewMode === "grouped" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-sm" : "text-slate-500"}`}>By
+                                        className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${merchViewMode === "grouped" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-xs" : "text-slate-500"}`}>By
                                     Type
                                 </button>
                                 <button onClick={() => setMerchViewMode("flat")}
-                                        className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${merchViewMode === "flat" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-sm" : "text-slate-500"}`}>Instances
+                                        className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${merchViewMode === "flat" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-xs" : "text-slate-500"}`}>Instances
                                 </button>
                             </div>
                         </div>
@@ -482,7 +482,7 @@ export function SnapshotDetailView() {
                                             className="flex items-center justify-between p-4 bg-slate-50/30 dark:bg-slate-800/30">
                                             <div className="flex items-center gap-4 flex-1">
                                                 <div
-                                                    className="h-12 w-12 flex-shrink-0 overflow-hidden rounded border border-slate-200 dark:border-slate-700">
+                                                    className="h-12 w-12 shrink-0 overflow-hidden rounded-sm border border-slate-200 dark:border-slate-700">
                                                     {group.asset.catalog_img ? <img src={group.asset.catalog_img}
                                                                                     className="h-full w-full object-contain"
                                                                                     alt=""/> : <div
@@ -506,7 +506,7 @@ export function SnapshotDetailView() {
                                                         className="text-xl font-black text-indigo-600">{group.items.length}</div>
                                                 </div>
                                                 <button onClick={() => setSelectedAsset(group.asset)}
-                                                        className="rounded-md bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 shadow-sm ring-1 ring-slate-300 dark:ring-slate-700">Asset
+                                                        className="rounded-md bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 shadow-xs ring-1 ring-slate-300 dark:ring-slate-700">Asset
                                                     Details
                                                 </button>
                                                 <button
@@ -570,7 +570,7 @@ export function SnapshotDetailView() {
                                             {canEdit && (
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); navigate(`/instances/${inst.id}/edit`); }}
-                                                className="text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                                                className="text-xs px-2 py-1 rounded-sm border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                                             >
                                                 Edit
                                             </button>
@@ -588,18 +588,18 @@ export function SnapshotDetailView() {
             {/* TAB CONTENT: BILL OF MATERIALS */}
             {activeTab === "bom" && (
                 <div
-                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden animate-fadeIn">
+                    className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden animate-fadeIn">
                     <div
                         className="bg-slate-50/50 dark:bg-slate-800/50 px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                             Parts List</h2>
                         <div className="flex rounded-lg bg-slate-200/50 dark:bg-slate-800 p-1">
                             <button onClick={() => setBomViewMode("aggregated")}
-                                    className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${bomViewMode === "aggregated" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-sm" : "text-slate-500"}`}>By
+                                    className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${bomViewMode === "aggregated" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-xs" : "text-slate-500"}`}>By
                                 Type
                             </button>
                             <button onClick={() => setBomViewMode("instances")}
-                                    className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${bomViewMode === "instances" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-sm" : "text-slate-500"}`}>Instances
+                                    className={`px-5 py-1.5 text-xs font-bold uppercase rounded-md transition-all ${bomViewMode === "instances" ? "bg-white dark:bg-slate-700 text-indigo-600 shadow-xs" : "text-slate-500"}`}>Instances
                             </button>
                         </div>
                     </div>
@@ -639,7 +639,7 @@ export function SnapshotDetailView() {
                                                 </td>
                                                 <td className="px-6 py-3 text-center">
                                                     <span
-                                                        className="inline-flex items-center justify-center min-w-[2rem] px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded-md font-bold text-slate-700 dark:text-slate-300">
+                                                        className="inline-flex items-center justify-center min-w-8 px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded-md font-bold text-slate-700 dark:text-slate-300">
                                                         {item.totalQuantity}
                                                     </span>
                                                 </td>
