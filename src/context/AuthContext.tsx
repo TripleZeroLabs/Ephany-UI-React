@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "/api";
+import { API_BASE_URL } from "../api/http";
 
 export interface AuthUser {
   token: string;

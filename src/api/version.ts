@@ -10,15 +10,16 @@ export type ServerVersionCheck =
   /** The server answered and is new enough. */
   | { status: "ok"; server: ServerVersion }
   /**
-   * The server is older than MIN_API_VERSION. `server` is null when it is so
-   * old it has no /api/version/ route at all (anything before 0.2.0).
+   * The server is older than MIN_API_VERSION. `server` is null when it has
+   * no /version/ route at the configured address: before 0.4.0 there was none
+   * at the root, and before 0.2.0 none at all.
    */
   | { status: "too-old"; server: ServerVersion | null }
   /** The server could not be reached; say nothing rather than guess. */
   | { status: "unknown" };
 
 /**
- * GET /api/version/. Sent without credentials: the route needs none, and a
+ * GET /version/. Sent without credentials: the route needs none, and a
  * stale token must not turn the answer into an error.
  */
 export async function fetchServerVersion(): Promise<ServerVersion | null> {

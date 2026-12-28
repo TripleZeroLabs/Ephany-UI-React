@@ -1,12 +1,32 @@
 import { getAuthHeaders, handleAuthError } from "./authHeaders";
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+/**
+ * Where the API lives, from VITE_API_BASE_URL. Used exactly as given apart
+ * from trailing slashes: nothing is added to it or assumed about its path.
+ *
+ * The default is a local Ephany Framework. vite.config.ts refuses a production
+ * build without the variable, so a deployed app never falls back to it.
+ */
+export const API_BASE_URL: string = (
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
+
+/**
+ * Absolute URL of a file the API named, such as an image. The API normally
+ * sends these absolute; a bare path is relative to the server, not to the API's
+ * own path on it.
+ */
+export function serverFileUrl(raw: string): string {
+  if (/^https?:\/\//.test(raw)) return raw;
+  const server = new URL(API_BASE_URL, window.location.href);
+  return new URL(raw.startsWith("/") ? raw : `/${raw}`, server).href;
+}
 
 /*
  * The workspace content requests go to.
  *
  * All content (assets, projects, vendors and the rest) lives under
- * /api/workspaces/{slug}/. The old top-level routes are read-only views of
+ * /workspaces/{slug}/. The old top-level routes are read-only views of
  * Open Ephany and will be removed, so nothing here uses them.
  *
  * WorkspaceRoute sets this from the URL (/{slug}/...) while rendering, which

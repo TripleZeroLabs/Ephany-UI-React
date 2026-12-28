@@ -82,9 +82,8 @@ These values must start with `VITE_` to be available to the frontend.
 ### `.env.example`
 
 ```
-# Where /api should proxy to in development.
-# Most developers will point to a locally running Ephany Framework instance.
-VITE_PROXY_TARGET=http://localhost:8000
+# The address of your Ephany Framework API, used exactly as given.
+VITE_API_BASE_URL=http://localhost:8000
 
 # Use mock data instead of a real API for offline development
 VITE_USE_MOCK_DATA=false
@@ -98,31 +97,29 @@ Examples:
 To use your live Ephany API:
 
 ```
-VITE_PROXY_TARGET=https://yourdomain.com
+VITE_API_BASE_URL=https://api.yourdomain.com
 ```
 
 To use a local Ephany Framework instance:
 
 ```
-VITE_PROXY_TARGET=http://localhost:8000
+VITE_API_BASE_URL=http://localhost:8000
 ```
 
 ---
 
 # How API Calls Work
 
-During development:
+The app calls the API directly at `VITE_API_BASE_URL`, in development and in
+production. The value is used exactly as given, so include a path only if your
+server has one. The app needs Framework 0.4.0 or newer, which serves the API at
+the root.
 
-- The React app calls **relative** paths, e.g. `/api/assets/`.
-- Vite reads `VITE_PROXY_TARGET` and forwards requests:
-  ```
-  /api → VITE_PROXY_TARGET
-  ```
-  This avoids CORS issues entirely.
+The app and the API are on different origins, so the Framework must list the
+app's address in `CORS_ALLOWED_ORIGINS`. `http://localhost:5173` is already
+there.
 
-During production:
-
-- Your hosting environment (Nginx, Apache, etc.) should proxy `/api` to your real backend.
+Vite builds the value into the bundle. `npm run build` fails if it is not set.
 
 ---
 
@@ -191,7 +188,7 @@ over it to see the commit each one was built from.
 - **UI version:** `"version"` in `package.json`. The commit comes from the
   build host (`VITE_APP_COMMIT`, `GIT_SHA`, or the host's own variable), or
   from `git`.
-- **API version:** read from the server's `GET /api/version/`.
+- **API version:** read from the server's `GET /version/`.
 - **Minimum API version:** `MIN_API_VERSION` in `src/appVersion.ts`. If the
   server is older, every page shows a banner saying the server needs updating.
   Raise it when the app starts relying on something a Framework release added

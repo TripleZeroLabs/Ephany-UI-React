@@ -1,14 +1,5 @@
 import type { Asset } from "../api/assets";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
-
-/** Resolve a catalog_img value to an absolute URL, or null if absent. */
-function resolveImgUrl(raw: string | null | undefined): string | null {
-  if (!raw) return null;
-  if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
-  // strip leading slash duplication
-  return `${API_BASE_URL.replace(/\/api$/, "")}${raw.startsWith("/") ? "" : "/"}${raw}`;
-}
+import { serverFileUrl } from "../api/http";
 
 interface AssetCatalogGridProps {
   assets: Asset[];
@@ -28,7 +19,7 @@ export function AssetCatalogGrid({ assets, onSelect, onEdit }: AssetCatalogGridP
   return (
     <div className="grid grid-cols-2 gap-4 p-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
       {assets.map((asset) => {
-        const imgUrl = resolveImgUrl(asset.catalog_img);
+        const imgUrl = asset.catalog_img ? serverFileUrl(asset.catalog_img) : null;
         return (
           <div
             key={asset.id}

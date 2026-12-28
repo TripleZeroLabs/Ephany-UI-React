@@ -2,7 +2,7 @@ import { API_BASE_URL, request } from "./http";
 
 /**
  * The signed-in user's own account. Non-staff users can read and edit only
- * their own record at /api/users/{id}/; anyone else's answers 404.
+ * their own record at /users/{id}/; anyone else's answers 404.
  */
 
 export interface UserSettings {

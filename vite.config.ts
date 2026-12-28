@@ -62,12 +62,17 @@ function buildId(version: string, commit: string | null): string {
   return commit ? `${version}+${commit}` : version;
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   // Load env variables for this mode
   const env = loadEnv(mode, process.cwd(), "");
 
-  // Read from env; fallback to a local default
-  const proxyTarget = env.VITE_PROXY_TARGET || "http://localhost:8000";
+  // The API's address is built into the bundle. Without it a deployed app would
+  // call localhost on each visitor's own machine, so fail here instead.
+  if (command === "build" && !env.VITE_API_BASE_URL) {
+    throw new Error(
+      "Set VITE_API_BASE_URL to the API's address, e.g. VITE_API_BASE_URL=https://api.ephany.io",
+    );
+  }
 
   const version = appVersion();
   const commit = appCommit({ ...process.env, ...env } as Record<string, string>);
@@ -78,15 +83,6 @@ export default defineConfig(({ mode }) => {
       __APP_VERSION__: JSON.stringify(version),
       __APP_COMMIT__: JSON.stringify(commit),
       __APP_BUILD__: JSON.stringify(buildId(version, commit)),
-    },
-    server: {
-      proxy: {
-        "/api": {
-          target: proxyTarget,
-          changeOrigin: true,
-          secure: proxyTarget.startsWith("https://"),
-        },
-      },
     },
   };
 });
