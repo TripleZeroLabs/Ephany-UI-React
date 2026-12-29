@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import {useParams} from "react-router-dom";
+import { describeFormError } from "../api/formErrors";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { FormField } from "../components/FormField";
 import { RelationshipField } from "../components/RelationshipField";
@@ -17,22 +18,29 @@ import {
   createCategory as apiCreateCategory,
   createAssetFile as apiCreateAssetFile,
   fetchAllCategories,
+  type Asset,
   type AssetAttribute,
   type AssetFile,
 } from "../api/assets";
 import { fetchManufacturers, createManufacturer as apiCreateManufacturer } from "../api/manufacturers";
 import {useWorkspaceNavigate} from "../hooks/useWorkspaceNavigate";
 
-function parseErrors(err: unknown): string {
-  try {
-    const obj = JSON.parse((err as Error).message);
-    if (typeof obj === "object") {
-      return Object.entries(obj)
-        .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`)
-        .join("\n");
-    }
-  } catch { /* fall through */ }
-  return String(err);
+type Units = Asset["_display_units"];
+
+const METRIC: Units = { length: "mm", area: "sq_m", volume: "cu_m", mass: "kg" };
+
+const UNIT_LABELS: Record<string, string> = { sq_m: "m²", sq_ft: "ft²", cu_m: "m³", cu_ft: "ft³" };
+
+const unitLabel = (unit: string) => UNIT_LABELS[unit] ?? unit;
+
+/** The unit an attribute is entered in, or null if it has none. Its type is a Revit SpecTypeId. */
+function attributeUnit(attr: AssetAttribute, units: Units): string | null {
+  const kind = /:(length|distance|area|volume|massDensity|mass)-/.exec(attr.unit_type)?.[1];
+  if (!kind) return null;
+  if (kind === "distance") return unitLabel(units.length);
+  // The API converts a density by its mass unit.
+  if (kind === "massDensity") return `${unitLabel(units.mass)}/m³`;
+  return unitLabel(units[kind as keyof Units]);
 }
 
 export function AssetFormPage() {
@@ -52,6 +60,8 @@ export function AssetFormPage() {
   const [overallHeight, setOverallHeight] = useState("");
   const [overallWidth, setOverallWidth] = useState("");
   const [overallDepth, setOverallDepth] = useState("");
+  // What the numbers on the form are in: an existing asset arrives in the user's own units.
+  const [units, setUnits] = useState<Units>(METRIC);
   const [customFields, setCustomFields] = useState<Record<string, string>>({});
   const [selectedFileIds, setSelectedFileIds] = useState<number[]>([]);
 
@@ -97,6 +107,7 @@ export function AssetFormPage() {
       setUrl(a.url ?? "");
       setManufacturerId(typeof a.manufacturer === "number" ? a.manufacturer : (a.manufacturer as any)?.id ?? null);
       setCategoryId(typeof a.category === "number" ? a.category : (a.category as any)?.id ?? null);
+      setUnits(a._display_units ?? METRIC);
       setOverallHeight(a.overall_height != null ? String(a.overall_height) : "");
       setOverallWidth(a.overall_width != null ? String(a.overall_width) : "");
       setOverallDepth(a.overall_depth != null ? String(a.overall_depth) : "");
@@ -129,10 +140,9 @@ export function AssetFormPage() {
       if (manufacturerId != null) fd.append("manufacturer_id", String(manufacturerId));
       if (categoryId != null) fd.append("category_id", String(categoryId));
       if (catalogImgFile) fd.append("catalog_img", catalogImgFile);
-      if (overallHeight !== "") {
-        fd.append("overall_height", overallHeight);
-        fd.append("input_units", JSON.stringify({ length: "mm" }));
-      }
+      // Required with any dimension or custom field that has a unit, and harmless without.
+      fd.append("input_units", JSON.stringify(units));
+      if (overallHeight !== "") fd.append("overall_height", overallHeight);
       if (overallWidth !== "") fd.append("overall_width", overallWidth);
       if (overallDepth !== "") fd.append("overall_depth", overallDepth);
 
@@ -160,7 +170,7 @@ export function AssetFormPage() {
       }
       navigate("/assets");
     } catch (err) {
-      setFormError(parseErrors(err));
+      setFormError(describeFormError(err));
     } finally {
       setSubmitting(false);
     }
@@ -172,7 +182,7 @@ export function AssetFormPage() {
       await deleteAsset(Number(id));
       navigate("/assets");
     } catch (err) {
-      setFormError(parseErrors(err));
+      setFormError(describeFormError(err));
     }
   }
 
@@ -193,7 +203,7 @@ export function AssetFormPage() {
       setShowNewMfr(false);
       setMfrValues({ name: "", code: "", url: "", logo: null });
     } catch (err) {
-      setQuickError(parseErrors(err));
+      setQuickError(describeFormError(err));
     } finally {
       setQuickSubmitting(false);
     }
@@ -210,7 +220,7 @@ export function AssetFormPage() {
       setShowNewCat(false);
       setCatValues({ name: "", description: "" });
     } catch (err) {
-      setQuickError(parseErrors(err));
+      setQuickError(describeFormError(err));
     } finally {
       setQuickSubmitting(false);
     }
@@ -234,7 +244,7 @@ export function AssetFormPage() {
       setShowNewFile(false);
       setFileValues({ file: null, category: "ETC" });
     } catch (err) {
-      setQuickError(parseErrors(err));
+      setQuickError(describeFormError(err));
     } finally {
       setQuickSubmitting(false);
     }
@@ -288,13 +298,13 @@ export function AssetFormPage() {
           {isEdit && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Leave blank to keep existing image.</p>}
         </div>
 
-        {/* Dimensions (stored in mm) */}
+        {/* Dimensions */}
         <div>
-          <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Dimensions (mm)</p>
+          <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Dimensions ({unitLabel(units.length)})</p>
           <div className="grid grid-cols-3 gap-3">
-            <FormField label="Height" type="number" value={overallHeight} onChange={(e) => setOverallHeight(e.target.value)} placeholder="mm" />
-            <FormField label="Width" type="number" value={overallWidth} onChange={(e) => setOverallWidth(e.target.value)} placeholder="mm" />
-            <FormField label="Depth" type="number" value={overallDepth} onChange={(e) => setOverallDepth(e.target.value)} placeholder="mm" />
+            <FormField label="Height" type="number" step="any" value={overallHeight} onChange={(e) => setOverallHeight(e.target.value)} placeholder={unitLabel(units.length)} />
+            <FormField label="Width" type="number" step="any" value={overallWidth} onChange={(e) => setOverallWidth(e.target.value)} placeholder={unitLabel(units.length)} />
+            <FormField label="Depth" type="number" step="any" value={overallDepth} onChange={(e) => setOverallDepth(e.target.value)} placeholder={unitLabel(units.length)} />
           </div>
         </div>
 
@@ -322,7 +332,7 @@ export function AssetFormPage() {
                     </div>
                   ) : (
                     <FormField
-                      label={attr.name}
+                      label={attributeUnit(attr, units) ? `${attr.name} (${attributeUnit(attr, units)})` : attr.name}
                       type={attr.data_type === "int" || attr.data_type === "float" ? "number" : "text"}
                       step={attr.data_type === "float" ? "any" : undefined}
                       value={customFields[attr.name] ?? ""}

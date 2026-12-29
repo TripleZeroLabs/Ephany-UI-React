@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import {useParams} from "react-router-dom";
+import { describeFormError } from "../api/formErrors";
 import { FormPageLayout } from "../components/FormPageLayout";
 import { ManufacturerForm, type ManufacturerFormValues } from "../components/forms/ManufacturerForm";
 import { TypeIdPrefixModal } from "../components/TypeIdPrefixModal";
@@ -12,18 +13,6 @@ import {
   fetchTypeIdChanges,
   type TypeIdChanges,
 } from "../api/manufacturers";
-
-function parseErrors(err: unknown): string {
-  try {
-    const obj = JSON.parse((err as Error).message);
-    if (typeof obj === "object") {
-      return Object.entries(obj)
-        .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`)
-        .join("\n");
-    }
-  } catch { /* fall through */ }
-  return String(err);
-}
 
 export function ManufacturerFormPage() {
   const { id } = useParams<{ id: string }>();
@@ -69,7 +58,7 @@ export function ManufacturerFormPage() {
         return;
       }
     } catch (err) {
-      setFormError(parseErrors(err));
+      setFormError(describeFormError(err));
       return;
     } finally {
       setSubmitting(false);
@@ -96,7 +85,7 @@ export function ManufacturerFormPage() {
       navigate("/manufacturers");
     } catch (err) {
       setPreview(null);
-      setFormError(parseErrors(err));
+      setFormError(describeFormError(err));
     } finally {
       setSubmitting(false);
     }
@@ -108,7 +97,7 @@ export function ManufacturerFormPage() {
       await deleteManufacturer(Number(id));
       navigate("/manufacturers");
     } catch (err) {
-      setFormError(parseErrors(err));
+      setFormError(describeFormError(err));
     }
   }
 

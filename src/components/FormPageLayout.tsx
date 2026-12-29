@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useActiveWorkspace, useCanEdit } from "../hooks/useWorkspaceNavigate";
 
@@ -17,6 +17,12 @@ export function FormPageLayout({ title, onSubmit, onDelete, submitting, error, c
   const canEdit = useCanEdit();
   const workspace = useActiveWorkspace();
 
+  // Save is at the bottom of what can be a long form, and the error is at the top.
+  const errorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ block: "center" });
+  }, [error]);
+
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="flex items-center gap-3 mb-6">
@@ -31,7 +37,7 @@ export function FormPageLayout({ title, onSubmit, onDelete, submitting, error, c
       </div>
 
       {error && (
-        <div className="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 text-sm text-red-700 dark:text-red-300 whitespace-pre-wrap">
+        <div ref={errorRef} role="alert" className="mb-4 p-3 rounded-md bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 text-sm text-red-700 dark:text-red-300 whitespace-pre-wrap">
           {error}
         </div>
       )}
