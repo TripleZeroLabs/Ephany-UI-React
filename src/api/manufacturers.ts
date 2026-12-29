@@ -8,6 +8,8 @@ import { contentBase } from "./http";
  */
 export type Manufacturer = {
   id: number;
+  /** The ID people see, up to 4 characters. Unique in the workspace, ignoring case. */
+  code: string;
   name: string;
   url: string;
   logo: string | null;
@@ -63,6 +65,50 @@ export async function fetchManufacturer(id: number): Promise<Manufacturer> {
     throw new Error(`Failed to fetch manufacturer: ${res.status}`);
   }
   return (await res.json()) as Manufacturer;
+}
+
+/** An ID based on `name` that no manufacturer in the workspace has yet. */
+export async function suggestManufacturerCode(name: string): Promise<string> {
+  const params = new URLSearchParams({ name });
+  const res = await fetch(`${contentBase()}/manufacturers/suggest_code/?${params.toString()}`, {
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) {
+    handleAuthError(res);
+    throw new Error(`Failed to suggest a manufacturer ID: ${res.status}`);
+  }
+  return ((await res.json()) as { code: string }).code;
+}
+
+export type TypeIdChange = {
+  asset_id: number;
+  name: string;
+  type_id: string;
+  new_type_id: string;
+  /** The new Type ID is too long, or another asset has it. */
+  conflict: boolean;
+};
+
+export type TypeIdChanges = {
+  changes: TypeIdChange[];
+  /** Assets whose Type ID does not start with the manufacturer's ID. */
+  unchanged_count: number;
+};
+
+/**
+ * What giving the manufacturer the ID `newCode` would do to its assets' Type IDs.
+ * Changes nothing: save with `update_type_ids` for that.
+ */
+export async function fetchTypeIdChanges(id: number, newCode: string): Promise<TypeIdChanges> {
+  const params = new URLSearchParams({ new_code: newCode });
+  const res = await fetch(`${contentBase()}/manufacturers/${id}/type_id_changes/?${params.toString()}`, {
+    headers: getAuthHeaders(),
+  });
+  if (!res.ok) {
+    handleAuthError(res);
+    throw new Error(JSON.stringify(await res.json()));
+  }
+  return (await res.json()) as TypeIdChanges;
 }
 
 export async function createManufacturer(data: FormData): Promise<Manufacturer> {

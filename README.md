@@ -116,7 +116,7 @@ VITE_API_BASE_URL=http://localhost:8000
 
 The app calls the API directly at `VITE_API_BASE_URL`, in development and in
 production. The value is used exactly as given, so include a path only if your
-server has one. The app needs Framework 0.4.0 or newer, which serves the API at
+server has one. The app needs Framework 0.5.0 or newer, which serves the API at
 the root.
 
 The app and the API are on different origins, so the Framework must list the
@@ -186,7 +186,7 @@ when a new build is deployed.
 
 # Versions and releases
 
-The footer shows both versions, for example `UI v0.4.0 · API v0.4.0`. Hover
+The footer shows both versions, for example `UI v0.5.0 · API v0.5.0`. Hover
 over it to see the commit each one was built from.
 
 - **UI version:** `"version"` in `package.json`. The commit comes from the

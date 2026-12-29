@@ -65,7 +65,7 @@ export function AssetFormPage() {
   const [showNewMfr, setShowNewMfr] = useState(false);
   const [showNewCat, setShowNewCat] = useState(false);
   const [showNewFile, setShowNewFile] = useState(false);
-  const [mfrValues, setMfrValues] = useState<ManufacturerFormValues>({ name: "", url: "", logo: null });
+  const [mfrValues, setMfrValues] = useState<ManufacturerFormValues>({ name: "", code: "", url: "", logo: null });
   const [catValues, setCatValues] = useState<CategoryFormValues>({ name: "", description: "" });
   const [fileValues, setFileValues] = useState<AssetFileFormValues>({ file: null, category: "ETC" });
   const [quickSubmitting, setQuickSubmitting] = useState(false);
@@ -184,13 +184,14 @@ export function AssetFormPage() {
     try {
       const fd = new FormData();
       fd.append("name", mfrValues.name);
+      fd.append("code", mfrValues.code);
       fd.append("url", mfrValues.url);
       if (mfrValues.logo) fd.append("logo", mfrValues.logo);
       const created = await apiCreateManufacturer(fd);
       setManufacturers((prev) => [...prev, { id: created.id, label: created.name }]);
       setManufacturerId(created.id);
       setShowNewMfr(false);
-      setMfrValues({ name: "", url: "", logo: null });
+      setMfrValues({ name: "", code: "", url: "", logo: null });
     } catch (err) {
       setQuickError(parseErrors(err));
     } finally {
@@ -377,6 +378,7 @@ export function AssetFormPage() {
         {quickError && <p className="mb-3 text-sm text-red-600 dark:text-red-400">{quickError}</p>}
         <form onSubmit={handleCreateManufacturer} className="space-y-4">
           <ManufacturerForm
+            suggestCode
             values={mfrValues}
             onChange={(f, v) => setMfrValues((prev) => ({ ...prev, [f]: v }))}
             errors={{}}

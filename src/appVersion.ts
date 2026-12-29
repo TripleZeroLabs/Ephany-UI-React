@@ -17,10 +17,10 @@ export const APP_BUILD: string = __APP_BUILD__;
  * The oldest Ephany Framework release this app works with.
  *
  * Raise it whenever the app starts relying on something a release added or
- * changed. 0.4.0 moved the API from /api/ to the server root; older servers
- * answer 404 there.
+ * changed. 0.5.0 added the manufacturer ID and its suggestions; older servers
+ * ignore the ID, so one typed into the form would be lost without an error.
  */
-export const MIN_API_VERSION = "0.4.0";
+export const MIN_API_VERSION = "0.5.0";
 
 /** Compares MAJOR.MINOR.PATCH strings. Anything else sorts as 0.0.0. */
 export function compareVersions(a: string, b: string): number {
